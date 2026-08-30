@@ -1,0 +1,449 @@
+{
+  "dataset_version": "v0.2",
+  "generated_at": "2026-08-23",
+  "text_policy": "short evidence excerpts only; no direct source URLs",
+  "records": [
+    {
+      "record_id": "CMT-001",
+      "phase": "A 争议触发",
+      "platform": "小红书",
+      "captured_date": "2026-08-01",
+      "source_ref": "32f233616683",
+      "excerpt": "事情放大夸大",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-002",
+      "phase": "B 公益信任外溢",
+      "platform": "小红书",
+      "captured_date": "2026-08-12",
+      "source_ref": "32f233616683",
+      "excerpt": "就都看自己了",
+      "primary_code": "U1",
+      "secondary_codes": [],
+      "coding_rationale": "承认信息不足并暂缓整体判断。",
+      "coding_difficult": true
+    },
+    {
+      "record_id": "CMT-003",
+      "phase": "A 争议触发",
+      "platform": "微博",
+      "captured_date": "2026-08-12",
+      "source_ref": "6b406049ffd7",
+      "excerpt": "苦哈哈过日子的形象才叫做慈善",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-004",
+      "phase": "A 争议触发",
+      "platform": "微博",
+      "captured_date": "2026-08-12",
+      "source_ref": "0e2baa6fee8f",
+      "excerpt": "到底老韩愿不愿意买单",
+      "primary_code": "F1",
+      "secondary_codes": [
+        "B1"
+      ],
+      "coding_rationale": "拒绝把消费或支持理解为关系义务。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-005",
+      "phase": "A 争议触发",
+      "platform": "微博",
+      "captured_date": "2026-08-12",
+      "source_ref": "6b406049ffd7",
+      "excerpt": "你说走个面儿，是我自己掏钱",
+      "primary_code": "F1",
+      "secondary_codes": [
+        "B1",
+        "T1"
+      ],
+      "coding_rationale": "拒绝把消费或支持理解为关系义务。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-009",
+      "phase": "A 争议触发",
+      "platform": "微博",
+      "captured_date": "2026-08-12",
+      "source_ref": "788cac8e1452",
+      "excerpt": "不就是当地方言吗",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-010",
+      "phase": "B 公益信任外溢",
+      "platform": "微博",
+      "captured_date": "2026-08-12",
+      "source_ref": "fe922ebf90b1",
+      "excerpt": "取消月捐了",
+      "primary_code": "P1",
+      "secondary_codes": [],
+      "coding_rationale": "表达或实施撤回支持的行动。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-012",
+      "phase": "A 争议触发",
+      "platform": "微博",
+      "captured_date": "2026-08-12",
+      "source_ref": "0e2baa6fee8f",
+      "excerpt": "免费包场",
+      "primary_code": "F1",
+      "secondary_codes": [],
+      "coding_rationale": "拒绝把消费或支持理解为关系义务。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-015",
+      "phase": "A 争议触发",
+      "platform": "微博",
+      "captured_date": "2026-08-12",
+      "source_ref": "f7e4dca57b76",
+      "excerpt": "哪个在前哪儿在后，自己分析",
+      "primary_code": "E1",
+      "secondary_codes": [
+        "D1"
+      ],
+      "coding_rationale": "索要、比较或核验信息与上下文。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-019",
+      "phase": "B 公益信任外溢",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "a12c92f4cf44",
+      "excerpt": "高端电脑相机能有什么需求",
+      "primary_code": "E1",
+      "secondary_codes": [],
+      "coding_rationale": "索要、比较或核验信息与上下文。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-020",
+      "phase": "B 公益信任外溢",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "a12c92f4cf44",
+      "excerpt": "物品采购价格公布一下",
+      "primary_code": "E1",
+      "secondary_codes": [],
+      "coding_rationale": "索要、比较或核验信息与上下文。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-022",
+      "phase": "B 公益信任外溢",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "be181e8d472e",
+      "excerpt": "信任一旦失去",
+      "primary_code": "T1",
+      "secondary_codes": [],
+      "coding_rationale": "把不同社会领域中的信任关系连接起来。",
+      "coding_difficult": true
+    },
+    {
+      "record_id": "CMT-023",
+      "phase": "B 公益信任外溢",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "616145e3ebfb",
+      "excerpt": "墙倒众人踢",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-024",
+      "phase": "B 公益信任外溢",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "616145e3ebfb",
+      "excerpt": "去了现场没有",
+      "primary_code": "E1",
+      "secondary_codes": [],
+      "coding_rationale": "索要、比较或核验信息与上下文。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-026",
+      "phase": "B 公益信任外溢",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "616145e3ebfb",
+      "excerpt": "大家把钱给我，我统一捐出",
+      "primary_code": "T1",
+      "secondary_codes": [
+        "C1"
+      ],
+      "coding_rationale": "把不同社会领域中的信任关系连接起来。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-030",
+      "phase": "B 公益信任外溢",
+      "platform": "微博",
+      "captured_date": "2026-08-16",
+      "source_ref": "99aa1a2469bd",
+      "excerpt": "她最多是支持者",
+      "primary_code": "U1",
+      "secondary_codes": [],
+      "coding_rationale": "承认信息不足并暂缓整体判断。",
+      "coding_difficult": true
+    },
+    {
+      "record_id": "CMT-031",
+      "phase": "B 公益信任外溢",
+      "platform": "微博",
+      "captured_date": "2026-08-16",
+      "source_ref": "28642d41cd5a",
+      "excerpt": "本身就经不起推敲",
+      "primary_code": "E1",
+      "secondary_codes": [
+        "T1"
+      ],
+      "coding_rationale": "索要、比较或核验信息与上下文。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-032",
+      "phase": "A 争议触发",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "6d8b4cc24537",
+      "excerpt": "什么面",
+      "primary_code": "F1",
+      "secondary_codes": [],
+      "coding_rationale": "拒绝把消费或支持理解为关系义务。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-033",
+      "phase": "A 争议触发",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "6d8b4cc24537",
+      "excerpt": "你们走个面，我们就有",
+      "primary_code": "B1",
+      "secondary_codes": [
+        "C1"
+      ],
+      "coding_rationale": "通过代词或共同体称呼划定成员资格。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-034",
+      "phase": "A 争议触发",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "6d8b4cc24537",
+      "excerpt": "检票员说要买票",
+      "primary_code": "F1",
+      "secondary_codes": [
+        "B1"
+      ],
+      "coding_rationale": "拒绝把消费或支持理解为关系义务。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-035",
+      "phase": "A 争议触发",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "6d8b4cc24537",
+      "excerpt": "30块钱我能给孩子买几斤肉吃",
+      "primary_code": "C1",
+      "secondary_codes": [
+        "F1",
+        "C1"
+      ],
+      "coding_rationale": "指出圈层、资源或生活条件的不对称。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-036",
+      "phase": "A 争议触发",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "6d8b4cc24537",
+      "excerpt": "我们普通人一辈子也赚不到",
+      "primary_code": "C1",
+      "secondary_codes": [],
+      "coding_rationale": "指出圈层、资源或生活条件的不对称。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-037",
+      "phase": "A 争议触发",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "6d8b4cc24537",
+      "excerpt": "这个话有什么不对",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-038",
+      "phase": "A 争议触发",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "6d8b4cc24537",
+      "excerpt": "你们什么都有了，我们呢",
+      "primary_code": "B1",
+      "secondary_codes": [],
+      "coding_rationale": "通过代词或共同体称呼划定成员资格。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-039",
+      "phase": "A 争议触发",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "403af7fe389d",
+      "excerpt": "跪下我求你办件事",
+      "primary_code": "F1",
+      "secondary_codes": [],
+      "coding_rationale": "拒绝把消费或支持理解为关系义务。",
+      "coding_difficult": true
+    },
+    {
+      "record_id": "CMT-041",
+      "phase": "A 争议触发",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "5ce81c4cd1d4",
+      "excerpt": "作品是作品，人是人",
+      "primary_code": "U1",
+      "secondary_codes": [
+        "D1"
+      ],
+      "coding_rationale": "承认信息不足并暂缓整体判断。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-042",
+      "phase": "A 争议触发",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "7e6d385b8f0f",
+      "excerpt": "帮冯小刚拉票房呢在人家首映上",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-044",
+      "phase": "A 争议触发",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "d0e697838db9",
+      "excerpt": "一直想找原视频看看",
+      "primary_code": "D1",
+      "secondary_codes": [
+        "U1"
+      ],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-045",
+      "phase": "C 道歉与机构回应",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "64117f30d97f",
+      "excerpt": "是怎么上来的",
+      "primary_code": "E1",
+      "secondary_codes": [],
+      "coding_rationale": "索要、比较或核验信息与上下文。",
+      "coding_difficult": true
+    },
+    {
+      "record_id": "CMT-051",
+      "phase": "C 道歉与机构回应",
+      "platform": "抖音",
+      "captured_date": "2026-08-16",
+      "source_ref": "64117f30d97f",
+      "excerpt": "取消了月捐",
+      "primary_code": "P1",
+      "secondary_codes": [],
+      "coding_rationale": "表达或实施撤回支持的行动。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-054",
+      "phase": "C 道歉与机构回应",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "b5edf987c295",
+      "excerpt": "等水落石出再评价",
+      "primary_code": "U1",
+      "secondary_codes": [],
+      "coding_rationale": "承认信息不足并暂缓整体判断。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-055",
+      "phase": "C 道歉与机构回应",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "c3ccee5e8c59",
+      "excerpt": "社会让善良的人心寒",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-058",
+      "phase": "C 道歉与机构回应",
+      "platform": "小红书",
+      "captured_date": "2026-08-16",
+      "source_ref": "39bddee706b5",
+      "excerpt": "没必要为一句话就黑她",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-059",
+      "phase": "C 道歉与机构回应",
+      "platform": "微博",
+      "captured_date": "2026-08-21",
+      "source_ref": "c9f79517b36c",
+      "excerpt": "我爸爸所在的单位真的有收到",
+      "primary_code": "D1",
+      "secondary_codes": [],
+      "coding_rationale": "补充语境、强调比例或反对连带审判。",
+      "coding_difficult": false
+    },
+    {
+      "record_id": "CMT-060",
+      "phase": "C 道歉与机构回应",
+      "platform": "微博",
+      "captured_date": "2026-08-21",
+      "source_ref": "c9f79517b36c",
+      "excerpt": "电影不是公益；电影是市场化商品",
+      "primary_code": "T1",
+      "secondary_codes": [],
+      "coding_rationale": "把不同社会领域中的信任关系连接起来。",
+      "coding_difficult": false
+    }
+  ]
+}

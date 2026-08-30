@@ -1,0 +1,9 @@
+# Never commit restricted research data
+data/restricted/*
+!data/restricted/README.md
+model_predictions*.jsonl
+evaluation/
+private_input/
+runs/
+.DS_Store
+__pycache__/

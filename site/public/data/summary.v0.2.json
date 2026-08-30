@@ -1,0 +1,34 @@
+{
+  "dataset_version": "v0.2",
+  "frozen_at": "2026-08-23",
+  "unit": "public social-media comment",
+  "total_collected": 65,
+  "included": 56,
+  "public_excerpt_records": 35,
+  "restricted_included": 21,
+  "pending_review": 7,
+  "excluded": 2,
+  "primary_code_counts_included": {
+    "D1": 12,
+    "E1": 12,
+    "T1": 8,
+    "H1": 7,
+    "F1": 6,
+    "U1": 4,
+    "B1": 2,
+    "C1": 2,
+    "P1": 2,
+    "X0": 1
+  },
+  "phase_counts_all": {
+    "C 道歉与机构回应": 23,
+    "A 争议触发": 22,
+    "B 公益信任外溢": 20
+  },
+  "platform_counts_all": {
+    "微博": 25,
+    "抖音": 21,
+    "小红书": 19
+  },
+  "release_note": "Public data contains short evidence excerpts and coded metadata only. Full comments and source URLs remain in the restricted local bundle."
+}

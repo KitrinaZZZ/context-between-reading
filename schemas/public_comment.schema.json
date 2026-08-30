@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public excerpt record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "phase",
+    "platform",
+    "captured_date",
+    "source_ref",
+    "excerpt",
+    "primary_code",
+    "secondary_codes",
+    "coding_rationale",
+    "coding_difficult"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "captured_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "excerpt": {
+      "type": "string"
+    },
+    "primary_code": {
+      "type": "string"
+    },
+    "secondary_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coding_rationale": {
+      "type": "string"
+    },
+    "coding_difficult": {
+      "type": "boolean"
+    }
+  }
+}

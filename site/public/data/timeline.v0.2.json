@@ -1,0 +1,194 @@
+{
+  "dataset_version": "v0.2",
+  "generated_at": "2026-08-30",
+  "tracks": [
+    {
+      "id": "event",
+      "name": "原始事件与发言",
+      "description": "可核实的事件时间节点与当事人发言，不包含未经核验的指控。"
+    },
+    {
+      "id": "institutional",
+      "name": "机构与正式回应",
+      "description": "当事人、基金会及相关机构的正式声明与信息披露。"
+    },
+    {
+      "id": "discourse",
+      "name": "评论话语阶段",
+      "description": "评论中社会动作的阶段性变化：争议触发、公益信任外溢、道歉与回应。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "TL-E-01",
+      "track": "event",
+      "date": "2026-06-17",
+      "title": "《抓特务》北京首映礼：韩红喊话“走个面儿”",
+      "summary": "韩红以影片配乐制作人身份登台，用北京方言呼吁观众“走个面儿”支持首波票房。",
+      "source_ids": [
+        "SRC-012",
+        "SRC-013",
+        "SRC-014"
+      ],
+      "rating": "Verified",
+      "url": "https://m.kankanews.com/detail/RZ2n60pjX2j"
+    },
+    {
+      "id": "TL-E-02",
+      "track": "event",
+      "date": "2026-06-29",
+      "title": "15秒片段被单独传播并冲上热搜",
+      "summary": "首映发言的15秒片段被单独剪辑传播，24小时内冲上热搜，质疑从电影站台延伸到公益身份。",
+      "source_ids": [
+        "SRC-010",
+        "SRC-012",
+        "SRC-013"
+      ],
+      "rating": "Verified",
+      "url": "https://m.kankanews.com/detail/RZ2n60pjX2j"
+    },
+    {
+      "id": "TL-E-03",
+      "track": "event",
+      "date": "2026-06-30",
+      "title": "韩红微博正式致歉",
+      "summary": "韩红发文承认发言“轻率随意、思虑不周、措辞失当”，辜负公众信任，称将谨言慎行、踏实做事。",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "rating": "Verified",
+      "url": "https://m.thepaper.cn/newsDetail_forward_33485189"
+    },
+    {
+      "id": "TL-E-04",
+      "track": "event",
+      "date": "2026-08-24",
+      "title": "退捐争议：基金会回应月捐收入",
+      "summary": "基金会披露2026年1–6月月捐收入超3.33亿元，退捐人数未披露，争议继续围绕信任与监督展开。",
+      "source_ids": [
+        "SRC-009"
+      ],
+      "rating": "Verified",
+      "url": "https://finance.sina.cn/2026-08-24/detail-inipmhfn9971665.d.html"
+    },
+    {
+      "id": "TL-I-01",
+      "track": "institutional",
+      "date": "2026-06-30",
+      "title": "基金会否认“退出公益行业”传闻",
+      "summary": "针对疑似朋友圈“退出公益行业”动态，基金会及本人方打假；韩红随后现身内蒙古义诊。",
+      "source_ids": [
+        "SRC-008",
+        "SRC-012"
+      ],
+      "rating": "Verified",
+      "url": "https://news.ifeng.com/c/8uNi4o6t2s6"
+    },
+    {
+      "id": "TL-I-02",
+      "track": "institutional",
+      "date": "2026-07-02",
+      "title": "基金会发布八问情况说明",
+      "summary": "声明基金会与韩红分属独立法律主体；称关联交易、利益输送、黑箱操作等为虚假信息，将依法追责。",
+      "source_ids": [
+        "SRC-003",
+        "SRC-004",
+        "SRC-005"
+      ],
+      "rating": "Verified",
+      "url": "https://m.gmw.cn/2026-07/02/content_1304517578.htm"
+    },
+    {
+      "id": "TL-I-03",
+      "track": "institutional",
+      "date": "2026-07-02",
+      "title": "基金会披露财务与治理数据并致歉",
+      "summary": "公布2024年总收入3.28亿余元、2025年支出比例85.75%、管理费2.86%；就设备采购与信息公开不足向公众致歉。",
+      "source_ids": [
+        "SRC-003",
+        "SRC-004"
+      ],
+      "rating": "Verified",
+      "url": "https://xinwen.bjd.com.cn/content/s6a465a16e4b03fa51a80c663.html"
+    },
+    {
+      "id": "TL-I-04",
+      "track": "institutional",
+      "date": "2026-08-24",
+      "title": "基金会回应退捐质疑",
+      "summary": "官方账号显示2026年上半年月捐收入超3.33亿元；对退捐人数回应“未披露/不清楚”，引发进一步讨论。",
+      "source_ids": [
+        "SRC-009"
+      ],
+      "rating": "Verified",
+      "url": "https://finance.sina.cn/2026-08-24/detail-inipmhfn9971665.d.html"
+    },
+    {
+      "id": "TL-D-01",
+      "track": "discourse",
+      "date": "2026-06-17 — 2026-06-29",
+      "title": "阶段A：争议触发——面子拒绝与边界划定",
+      "summary": "评论区出现“道德绑架”质疑：拒绝把购票、消费理解为关系义务（F1），并围绕“我们/他们”划定边界（B1）。",
+      "source_ids": [
+        "SRC-012",
+        "SRC-013"
+      ],
+      "rating": "Verified",
+      "url": "https://m.kankanews.com/detail/RZ2n60pjX2j"
+    },
+    {
+      "id": "TL-D-02",
+      "track": "discourse",
+      "date": "2026-06-29 — 2026-07-02",
+      "title": "阶段B：公益信任外溢——证据劳动与撤回支持",
+      "summary": "质疑从“走个面儿”转向基金会账目与透明度：评论者索要证据、比较账目（E1），部分月捐人表达取消支持（P1）。",
+      "source_ids": [
+        "SRC-005",
+        "SRC-009",
+        "SRC-011"
+      ],
+      "rating": "Verified",
+      "url": "http://www.gongyishibao.com/html/redian/2026/08/33783.html"
+    },
+    {
+      "id": "TL-D-03",
+      "track": "discourse",
+      "date": "2026-07-02 — 2026-08-30",
+      "title": "阶段C：道歉与回应后——辩护、悬置与污名化并存",
+      "summary": "道歉与声明后，评论分化：反向辩护（D1）、悬置判断（U1）与道德污名化（H1）并存，呈现“塌房”叙事的公共生产过程。",
+      "source_ids": [
+        "SRC-006",
+        "SRC-010",
+        "SRC-012"
+      ],
+      "rating": "Verified",
+      "url": "https://www.infzm.com/contents/325476"
+    },
+    {
+      "id": "TL-D-04",
+      "track": "discourse",
+      "date": "2026-07-03",
+      "title": "专家与行业话语介入",
+      "summary": "李泓冰指出争议源于公益公信力与市场行为的混用；公益时报呼吁区分表达疏漏与违规失德，反对全有全无的道德审判。",
+      "source_ids": [
+        "SRC-010",
+        "SRC-012"
+      ],
+      "rating": "Verified",
+      "url": "https://m.kankanews.com/detail/RZ2n60pjX2j"
+    },
+    {
+      "id": "TL-D-05",
+      "track": "discourse",
+      "date": "2026-08-20",
+      "title": "行业反思：公众捐赠者的过程监管缺口",
+      "summary": "公益时报分析公众小额捐赠者缺少过程监管渠道，信息不对称放大不信任，解释证据劳动与退捐的社会结构背景。",
+      "source_ids": [
+        "SRC-011"
+      ],
+      "rating": "Verified",
+      "url": "http://www.gongyishibao.com/html/redian/2026/08/33783.html"
+    }
+  ]
+}
