@@ -1,0 +1,11 @@
+export type HumanReference={task:string;condition:Condition;repetition:number;comparison_summary:string;model_response_sha256:string;readers?:Record<string,{answers:Record<string,string>;source_blocks_match:boolean}>;inspection_original?:{summary:string;decision:string}};
+export type Condition = 'comment'|'title'|'reply'|'event'|'title_reply'|'title_event'|'reply_event'|'title_reply_event';
+export type Claim = {claim:string;support_level:string;evidence:{input_id:string;exact_quote:string}[]};
+export type Prediction = {primary_reading:string;target:string|null;alternative_reading:string;unresolved_information:string[];supported_claims:Claim[];social_action:string;evidence_sufficiency:string;background_use:string[]};
+export type Reading = {summary:string;action:string;support:string;blocks:string[];hash:string;input_hash?:string;claims:Claim[];original?:Prediction;review_caution?:string|null;repeat:{action:string;support:string;hash:string;original:Prediction}|null};
+export type Case = {id:string;name:string;comment:string;thread_title:string;quoted_reply:string;inspection:string;human_reference?:HumanReference;thread?:string;repeated?:boolean;original_inputs?:Record<string,string>;conditions:Record<Condition,Reading>};
+export type Study = {version:string;cases:Case[];conditions:Condition[];event:{id:string;text:string}[];original_event?:{id:string;text:string}[];access:string;originals_available:boolean;narrative:string;code:Record<string,{file:string;line:number;text:string}>;formal_counts:{comments:number;conditions:number;first_runs:number;additional_repeats:number;total_runs:number}};
+export const names:Record<string,string>={title:'Thread title',reply:'Quoted reply',event:'Later background'};
+export const actions:Record<string,string>={criticism_or_refusal:'Criticism / refusal',support_or_defense:'Support / defense',explanation_or_question:'Explanation / question',boundary_distinction:'Separating domains',undetermined:'Not determined',other:'Other action'};
+export const conditionName=(c:string)=>c==='comment'?'Comment only':c.split('_').map(f=>names[f]).join(' + ');
+export const keyFrom=(a:string[])=>['title','reply','event'].filter(f=>a.includes(f)).join('_') as Condition || 'comment';

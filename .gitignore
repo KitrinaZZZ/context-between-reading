@@ -7,3 +7,14 @@ private_input/
 runs/
 .DS_Store
 __pycache__/
+
+# Local inference records and research archives
+data/restricted/
+*.tsbuildinfo
+
+# Build outputs and installed dependencies
+node_modules/
+site/node_modules
+dist/
+__pycache__/
+.DS_Store

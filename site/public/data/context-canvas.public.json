@@ -1,0 +1,66 @@
+{
+  "version": "context-technical-demo-v1",
+  "conditions": [
+    "comment",
+    "title",
+    "reply",
+    "event",
+    "title_reply",
+    "title_event",
+    "reply_event",
+    "title_reply_event"
+  ],
+  "event": [
+    {
+      "id": "EVENT01",
+      "text": "This is a fictional paid screening, not a charity fundraiser."
+    },
+    {
+      "id": "EVENT02",
+      "text": "No financial obligation is supplied in this fictional exchange."
+    },
+    {
+      "id": "EVENT03",
+      "text": "The relationship between the commenter and organizer is not supplied."
+    }
+  ],
+  "code": {
+    "make_packet": {
+      "file": "scripts/context_patch.py",
+      "line": 12,
+      "text": "def make_packet(data):\n    if not isinstance(data,dict) or set(data)!={'comment','contexts','branch_id','revision'}:raise ValueError('Use comment, contexts, branch_id and revision only.')\n    text=data['comment'];contexts=data['contexts']\n    if not isinstance(text,str) or not text.strip() or len(text)>4000:raise ValueError('Comment must contain 1\u20134,000 characters.')\n    if not isinstance(contexts,list) or len(contexts)>20:raise ValueError('At most 20 context blocks per run.')\n    if not isinstance(data['branch_id'],str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',data['branch_id']):raise ValueError('Invalid branch ID.')\n    if not isinstance(data['revision'],str) or not re.fullmatch(r'[a-f0-9]{64}',data['revision']):raise ValueError('Invalid input revision.')\n    source={};total=len(text)\n    for ctx in contexts:\n        if not isinstance(ctx,dict) or set(ctx)!={'id','text','kind'}:raise ValueError('Each context needs id, text and kind.')\n        key=ctx['id'];value=ctx['text'];kind=ctx['kind']\n        if not isinstance(key,str) or not re.fullmatch(r'[A-Z][A-Z0-9_]{0,47}',key) or key=='COMMENT' or key in source:raise ValueError('Context IDs must be unique.')\n        if not isinstance(value,str) or not value.strip() or len(value)>4000:raise ValueError('Connected context must contain 1\u20134,000 characters.')\n        if not isinstance(kind,str) or kind not in ROLES:raise ValueError('Invalid context kind.')\n        total+=len(value);source[key]={'id':key,'text':value,'role':ROLES[kind]}\n    if total>20000:raise ValueError('The connected input exceeds 20,000 characters.')\n    contract=visitor_contract();contract['version']=PROTOCOL;contract['required_fields']['background_use']='Array of supplied context block IDs actually used; [] if none';contract['semantic_review_status']='New exploratory response; not independently reviewed.'\n    payload={'sample_id':'EXPLORATORY_PATCH','comment':{'id':'COMMENT','text':text},'source_context':source or None,'event_background':[],'output_contract':contract,'instruction':lab.INSTRUCTION.replace('in Chinese','in English')}\n    schema=copy.deepcopy(lab.load(lab.EXP/'visitor_output.schema.json'))\n    evidence=schema['properties']['supported_claims']['items']['properties']['evidence']['items']['properties']['input_id']\n    evidence['enum']=['COMMENT',*source]\n    schema['properties']['background_use']['items']['enum']=list(source) or ['COMMENT']\n    schema['properties']['background_use']['maxItems']=min(20,len(source))\n    return {'scope':'exploratory_not_formal','protocol':PROTOCOL,'branch_id':data['branch_id'],'client_revision':data['revision'],'model_input':payload,'input_sha256':lab.source.digest(payload),'schema':schema}"
+    },
+    "check_response": {
+      "file": "scripts/context_patch.py",
+      "line": 37,
+      "text": "def check_response(pred,payload,schema):\n    validate_node(pred,schema);available=lab.blocks(payload)\n    citations=[e for c in pred['supported_claims'] for e in c['evidence']]\n    mismatches=[e for e in citations if e['input_id'] not in available or e['exact_quote'] not in available[e['input_id']]]\n    issues=[]\n    if pred['supported_claims'] and not any(e['input_id']=='COMMENT' for e in citations):issues.append('No comment citation for supported interpretation')\n    if any(not c['evidence'] for c in pred['supported_claims']):issues.append('Claim without evidence')\n    return {'quote_match':not mismatches,'quote_mismatches':mismatches,'citation_count':len(citations),'cited_input_ids':sorted({e['input_id'] for e in citations}),'context_use_valid':all(k in available and k!='COMMENT' for k in pred['background_use']),'contract_issues':issues,'semantic_review':'pending'}"
+    },
+    "execute": {
+      "file": "scripts/context_patch.py",
+      "line": 46,
+      "text": "def execute(packet,area):\n    validate_runtime();area.mkdir(parents=True,exist_ok=True);area.chmod(0o700)\n    schema_file=area/'output.schema.json';lab.write(schema_file,packet['schema'],True)\n    cmd,config=lab.command()\n    for i,a in enumerate(cmd):\n        if a.startswith('model_instructions_file='):cmd[i]='model_instructions_file=\"'+str(SYSTEM)+'\"'\n    cmd[cmd.index('--output-schema')+1]=str(schema_file)\n    answer=area/'answer.json';eventfile=area/'events.jsonl';errorfile=area/'stderr.txt'\n    started=lab.now();tick=time.monotonic();process=None;error=None;pred=None\n    lab.write(area/'input.json',{k:v for k,v in packet.items() if k!='schema'},True)\n    try:\n        with eventfile.open('wb') as out,errorfile.open('wb') as err:\n            eventfile.chmod(0o600);errorfile.chmod(0o600)\n            process=subprocess.Popen(cmd+['--output-last-message',str(answer),'-'],stdin=subprocess.PIPE,stdout=out,stderr=err,cwd=area,start_new_session=True)\n            process.communicate(json.dumps(packet['model_input'],ensure_ascii=False,separators=(',',':')).encode(),timeout=config['timeout_seconds'])\n        if process.returncode:raise RuntimeError('Model transport did not complete')\n        pred=lab.load(answer);answer.chmod(0o600);validate_node(pred,packet['schema'])\n    except subprocess.TimeoutExpired:\n        if process:os.killpg(process.pid,signal.SIGKILL);process.wait()\n        error='Model timeout; attempt retained.'\n    except Exception as exc:error=type(exc).__name__+': '+str(exc)[:180]\n    finally:\n        if process and process.poll() is None:os.killpg(process.pid,signal.SIGKILL);process.wait()\n    events=[]\n    if eventfile.exists():\n        for line in eventfile.read_text(errors='replace').splitlines():\n            try:events.append(json.loads(line))\n            except json.JSONDecodeError:pass\n    activity=[e for e in events if e.get('type') in ('item.started','item.completed') and e.get('item',{}).get('type') not in ('agent_message','reasoning')]\n    completed=next((e for e in events if e.get('type')=='turn.completed'),None)\n    if activity or not completed:error='Unexpected tool activity' if activity else error or 'Missing model completion event'\n    row={'scope':'exploratory_not_formal','protocol':PROTOCOL,'language':'English','branch_id':packet['branch_id'],'client_revision':packet['client_revision'],'input_sha256':packet['input_sha256'],'execution_status':'failed' if error else 'completed','model_requested':config['model_requested'],'system_sha256':lab.source.file_digest(SYSTEM),'schema_sha256':lab.source.file_digest(schema_file),'prediction':None if error else pred,'checks':None if error else check_response(pred,packet['model_input'],packet['schema']),'attempts':[{'started_at':started,'completed_at':lab.now(),'duration_seconds':round(time.monotonic()-tick,2),'error':error,'tool_activity_count':len(activity),'usage':completed.get('usage') if completed else None,'event_log_sha256':lab.source.file_digest(eventfile) if eventfile.exists() else None}]}\n    lab.write(area/'result.json',row,True);return row"
+    }
+  },
+  "narrative": "",
+  "scope": "Fictional input fixture; no saved model outputs or empirical findings.",
+  "formal_counts": {
+    "comments": 0,
+    "conditions": 0,
+    "first_runs": 0,
+    "additional_repeats": 0,
+    "total_runs": 0
+  },
+  "access": "fictional_demo",
+  "originals_available": false,
+  "cases": [
+    {
+      "id": "DEMO",
+      "name": "Fictional ticket invitation",
+      "comment": "Great. Another favor to repay.",
+      "thread_title": "Discussion of a fictional paid community screening.",
+      "quoted_reply": "They helped us before, so everyone should buy a ticket now.",
+      "inspection": "Fictional input only. Run explicitly to produce an actual response.",
+      "conditions": {}
+    }
+  ]
+}

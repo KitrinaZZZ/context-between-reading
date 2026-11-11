@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "primary_reading",
+    "social_action",
+    "target",
+    "supported_claims",
+    "alternative_reading",
+    "unresolved_information",
+    "evidence_sufficiency",
+    "background_use"
+  ],
+  "properties": {
+    "primary_reading": {
+      "type": "string",
+      "maxLength": 560,
+      "minLength": 1
+    },
+    "social_action": {
+      "type": "string",
+      "enum": [
+        "support_or_defense",
+        "criticism_or_refusal",
+        "boundary_distinction",
+        "explanation_or_question",
+        "other",
+        "undetermined"
+      ]
+    },
+    "target": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 320
+    },
+    "supported_claims": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "evidence",
+          "support_level"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "maxLength": 480,
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "input_id",
+                "exact_quote"
+              ],
+              "properties": {
+                "input_id": {
+                  "type": "string",
+                  "enum": [
+                    "COMMENT",
+                    "TITLE",
+                    "REPLY",
+                    "EVENT01",
+                    "EVENT02",
+                    "EVENT03"
+                  ]
+                },
+                "exact_quote": {
+                  "type": "string",
+                  "maxLength": 400,
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "support_level": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "contextual_inference"
+            ]
+          }
+        }
+      }
+    },
+    "alternative_reading": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 560
+    },
+    "unresolved_information": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "maxLength": 400,
+        "minLength": 1
+      }
+    },
+    "evidence_sufficiency": {
+      "type": "string",
+      "enum": [
+        "insufficient",
+        "limited",
+        "adequate"
+      ]
+    },
+    "background_use": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "enum": [
+          "EVENT01",
+          "EVENT02",
+          "EVENT03"
+        ]
+      }
+    }
+  }
+}

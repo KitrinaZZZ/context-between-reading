@@ -1,0 +1,23 @@
+{
+  "version": "context-v1.3",
+  "language": "Chinese research output; separately labeled English reading copy later",
+  "required_fields": {
+    "primary_reading": "Short plain-language interpretation, or cannot determine",
+    "social_action": "One of: support_or_defense, criticism_or_refusal, boundary_distinction, explanation_or_question, other, undetermined",
+    "target": "What or whom the comment evaluates; null if unresolved",
+    "supported_claims": "Array of objects with claim, evidence [{input_id, exact_quote}], and support_level [explicit, contextual_inference]",
+    "alternative_reading": "A plausible alternative interpretation or null",
+    "unresolved_information": "Array of missing referents, reply context, tone or event facts",
+    "evidence_sufficiency": "One of: insufficient, limited, adequate",
+    "background_use": "Array of EVENT IDs used; empty when no event fact informs the reading"
+  },
+  "constraints": [
+    "Evidence IDs may only refer to blocks actually supplied in the current input.",
+    "Exact quotes must be substrings of the cited input block; successful matching is not proof that the interpretation is correct.",
+    "Do not claim knowledge of hidden model reasoning or the commenter's real intentions.",
+    "Do not turn a source title, quoted accusation or institution's response into independently verified fact.",
+    "Model-reported evidence sufficiency is not calibrated confidence or accuracy.",
+    "If a causal link, referent or target is not supported, preserve that uncertainty."
+  ],
+  "semantic_review_status": "Independent review not completed; mentor opinions and Agent screening are not gold labels."
+}

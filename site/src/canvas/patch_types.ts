@@ -1,0 +1,11 @@
+import {type Prediction,type Reading,type Case,type Study} from './types';
+export type Material={id:string;kind:'comment'|'context';label:string;text:string;contextKind:'title'|'reply'|'background'|'note';blockId:string;english?:string};
+export type Branch={id:string;label:string};
+export type Wire={id:string;source:string;target:string;sourceHandle?:string|null;targetHandle?:string|null};
+export type ResearchNote={id:string;branches:[string,string];signatures:[string,string];text:string;updatedAt:string};
+export type Patch={researchNotes?:ResearchNote[];version:1;caseId:string;materials:Material[];branches:Branch[];wires:Wire[];positions:Record<string,{x:number;y:number}>};
+export type PatchRequest={comment:string;contexts:{id:string;text:string;kind:string}[];branch_id:string;revision:string};
+export type PatchResult={prediction:Prediction|null;checks:{quote_match:boolean;cited_input_ids:string[];contract_issues:string[]}|null;execution_status:string;input_sha256:string;client_revision:string;branch_id:string;model_requested:string;attempts:{error:string|null;duration_seconds:number}[]};
+export type RunRecord={id:string;branchId:string;signature:string;request:Omit<PatchRequest,'revision'>;revision:string;status:'queued'|'running'|'completed'|'failed';result?:PatchResult;started:number;error?:string};
+export type Resolved={kind:'recorded'|'completed'|'draft'|'queued'|'running'|'failed';summary:string;prediction?:Prediction;reading?:Reading;record?:RunRecord;condition?:string;error?:string;used:string[]};
+export type {Study,Case};
