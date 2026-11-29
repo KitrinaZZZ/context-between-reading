@@ -1,74 +1,33 @@
-# WHO GETS TO SAY “WE”? / 谁有资格说“咱们”？
+# Reading Between Contexts
 
-An open, reproducible computational social-research project on how a celebrity wording controversy becomes a public audit of philanthropic trust, market obligation, and moral membership.
+Reading Between Contexts is a research workbench for comparing how AI interprets the same online comment when it receives different background information. The case study examines discussion around Han Hong’s film promotion, where a request for box-office support prompted debate about charity, reciprocity, and who owed whom a favor.
 
-## Research question
+Keep the comment fixed and give each branch its own sources, such as a thread title, a quoted reply, or later event material. In **Compare**, read A and B side by side and see which sources changed, whom each answer takes the comment to be addressing, and which words it cites. The workbench checks whether each quotation appears in its cited source. Use **Research note** to record what the source supports and what remains open. **Export pair** saves the inputs, available answers, and note together.
 
-How does a seemingly small phrase — “走个面儿” — turn accumulated philanthropic reputation into a publicly inspected, refused, defended, and sometimes revoked social relation?
+## The study
 
-The project focuses on three mechanisms:
+The study used 35 comments with quoted replies from three Hupu threads. Adding or withholding the title, quoted reply, and later event material produced eight conditions per comment, for 280 first responses. Ten comments were run once more in all eight conditions, adding 80 repeat responses.
 
-1. **Boundary work** — who may speak as “we,” and who is expected to provide face, money, or loyalty?
-2. **Trust translation** — when does philanthropic reputation carry into commercial persuasion, and when is that transfer rejected?
-3. **Escalation** — how do evidence-seeking, withdrawal, defense, and moral stigmatization coexist as a “collapse” narrative develops?
+In one comparison, every quotation matched its source, yet the model inferred who would pay for the tickets without support in the supplied material. Across the 80 identical-input pairs, eight changed action label. These observations are specific to the sampled threads and model channel.
 
-## Dataset freeze: v0.2
+The portfolio shows recorded Chinese study responses in English analyst paraphrase. The public workbench ships with fictional inputs and starts with empty results. **Run** sends a fresh exploratory request using the connected inputs.
 
-- 65 collected comments across Weibo, Douyin, and Xiaohongshu
-- 56 included in the analytic sample
-- 35 safe public excerpt records
-- 21 included records retained only in the restricted research set
-- 7 pending manual confirmation; 2 excluded
-- 10 codebook states, including X0 as a review state rather than a finding
+## Run locally
 
-The public repository never includes the restricted full-text dataset. See [docs/ethics_and_release.md](docs/ethics_and_release.md).
+Use Python 3.10+, Node.js 24, and pnpm 11.19.0. Run these commands from the repository root.
 
-## Method
-
-The human-coded workbook is the gold baseline. A model is used only as a blind second coder:
-
-1. create a label-free JSONL input;
-2. run an annotation pass;
-3. run a critique pass without showing gold labels;
-4. evaluate primary-code accuracy and macro-F1;
-5. manually review every disagreement and every X0/pending record;
-6. freeze the revised v0.3 dataset before building the public interaction.
-
-## Repository map
-
-`data/public/` publishable excerpt dataset and aggregate summary  
-`codebook/` versioned analytical codebook  
-`prompts/` annotation and critique prompts  
-`schemas/` machine-readable input/output contracts  
-`scripts/` validation, packet-building, and evaluation tools  
-`docs/` research design and ethics protocol
-
-Student-facing execution guide: [AI_AGENT_GUIDE_CN.md](AI_AGENT_GUIDE_CN.md)
-
-Current five-day final production brief: [FINAL_BUILD_BRIEF_CN.md](FINAL_BUILD_BRIEF_CN.md)
-
-## Quick start
-
-```bash
-python3 scripts/validate_public_data.py
-python3 scripts/build_prompt_packets.py --input /path/to/annotation_input.v0.2.jsonl --output /tmp/prompt_packets.jsonl
-python3 scripts/evaluate_predictions.py --gold /path/to/human_labels.v0.2.jsonl --pred /path/to/model_predictions.jsonl --out /tmp/evaluation
-```
-
-No external Python packages are required.
-
-## Site (Vite + React + TypeScript)
-
-The interactive research site lives in `site/`. Public JSON data is synced into
-`site/public/data/` by `scripts/sync_site_data.py` (run it after each data freeze).
-
-```bash
-python3 scripts/sync_site_data.py
+```sh
 cd site
-npm install
-npm run build      # output in site/dist
-npm run dev        # local development
+pnpm install --frozen-lockfile
+pnpm run build
+cd ..
+python3 scripts/open_context_canvas.py
 ```
 
-The site uses a relative base so the build works on GitHub Pages sub-paths. No backend,
-database, or API keys are involved; all data is local JSON.
+Open [the local workbench](http://127.0.0.1:4188/canvas.html). Choose **Scratch / fictional**, then compare **Run 01** (comment only) and **Run 02** (comment plus quoted reply). You can inspect the input difference and save a note before making a model request.
+
+Fresh responses require a compatible, authenticated Codex CLI. Python assembles the connected inputs and saves the run record locally. The OpenAI `gpt-6.1-sol` alias was recorded for the study, which sent requests through `codex exec` using the Responses protocol. The service did not expose an immutable model snapshot. See the [frozen run configuration](experiments/context-v1.4/run_config.json).
+
+Research and interaction design by Zhetong Zhu, with mentor feedback on the interface. The canvas uses React, React Flow, and TypeScript, built with Vite. The code is available under the [MIT License](LICENSE).
+
+See the [technical notes](TECHNICAL_README.md) for local runtime details and the [earlier research snapshot](https://github.com/KitrinaZZZ/context-between-reading/tree/ef5d3110eb5ec45eef029d99ef51c3f48c0fb0b6) for the project’s first study.
