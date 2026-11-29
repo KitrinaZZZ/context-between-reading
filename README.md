@@ -33,6 +33,10 @@ The comment stayed fixed. Three sources could be present or absent independently
 
 The 35 comments produced **280 first responses**. Ten comments were run a second time in each of the eight conditions, producing **80 additional responses** and **360 responses in total**. Requests used independent sessions and the same Chinese-language instructions. The saved response includes a main reading, action label, target, claims with cited spans, an alternative reading, unresolved information, and the model’s own assessment of the evidence.
 
+![Diagram of eight input combinations and the split between 280 first responses and 80 repeats](docs/images/experiment-settings.webp)
+
+*From the project introduction video. Each node represents one combination of title, reply, and later event material. The same 35 comments appear in every combination.*
+
 ## What the study found
 
 The table compares each single source against the same comment-only baseline. In each row the other two sources are absent.
@@ -45,16 +49,31 @@ The table compares each single source against the same comment-only baseline. In
 
 The label also changed in **8 of 80 identical-input repeat pairs**. That variation makes it important to inspect the readings themselves and to treat the reported counts as observations from this sample and model channel.
 
-- **A reply can clarify the question.** In N028, the quoted reply supplied a question about why Beijing kept being mentioned. The model moved from an undetermined reading to a possible explanation about belonging to a particular circle. The people being referred to and the possibility of a critical tone remained open.
-- **A label can stay fixed while the target changes.** In N002, both readings were labeled criticism or refusal. The reply helped the model identify a more specific target. That difference would disappear in a table of labels alone.
-- **A matching quotation can sit alongside an unsupported inference.** All 1,055 cited spans in the study matched supplied text. In N024, however, one reading inferred that a proposed ticket reimbursement would come from personal funds. The inputs gave no funding source. A repeat of the same input treated the proposal as hypothetical and left out the funding detail.
-- **Added context can leave ambiguity intact.** In N035, the reply made an ironic interpretation more plausible, while the target of the irony remained open. Both readings retained the undetermined label.
+**A reply can clarify the question.** In N028, the quoted reply supplied a question about why Beijing kept being mentioned. The model moved from an undetermined reading to a possible explanation about belonging to a particular circle. The people being referred to and the possibility of a critical tone remained open.
+
+![N028 side by side. The comment-only answer is undetermined, while the answer with the reply suggests an explanation](docs/images/n028-matched-readings.webp)
+
+*N028 from the introduction video. The two readings are English analyst paraphrases of saved Chinese responses.*
+
+**A label can stay fixed while the target changes.** In N002, both readings were labeled criticism or refusal. The reply helped the model identify a more specific target. That difference would disappear in a table of labels alone.
+
+**A matching quotation can sit alongside an unsupported inference.** All 1,055 cited spans in the study matched supplied text. In N024, however, one reading inferred that a proposed ticket reimbursement would come from personal funds. The inputs gave no funding source. A repeat of the same input treated the proposal as hypothetical and left out the funding detail.
+
+![N024 evidence check. All three quoted spans match, but the response adds an unsupported self-funded qualifier](docs/images/n024-quotation-check.webp)
+
+*N024 from the introduction video. The comparison is shown in English analyst paraphrase. The quotation check and the unsupported funding detail are visible together.*
+
+**Added context can leave ambiguity intact.** In N035, the reply made an ironic interpretation more plausible, while the target of the irony remained open. Both readings retained the undetermined label.
 
 After the run, an inspection with access to the model responses flagged places where the interpretation needed a closer look. Two readers also provided 30 qualitative readings across 15 comments. Their readings showed how plausible interpretations could diverge, including over the target of sarcasm. These materials serve as qualitative references. The formal study covers one model channel and a purposive sample from three threads. Population-level opinion, author intention, and comparative accuracy remain outside that evidence.
 
 ## How the workbench took shape
 
 The first Python console put inputs, execution records, and evidence on one screen. It made the run inspectable, but the technical detail made it hard to follow a change in meaning. A browser walkthrough made a single comparison clearer while fixing the route through the case. A factorial atlas made all eight conditions visible. The editable workbench kept that structure and let the researcher choose which sources to connect and which two runs to compare.
+
+![Workbench canvas with one fictional comment feeding three branches and additional sources connected by wires](docs/images/fictional-workbench.webp)
+
+*Workbench demonstration from the introduction video. Three branches share a fictional comment. The second adds a reply, and the third adds a reply and event background. The answers shown were generated for the video demonstration.*
 
 The canvas is designed for the point between receiving a model answer and using it in analysis. A researcher can connect the same comment to two branches, add one source to B, and open **Compare**. The view shows the input differences alongside the two readings. The researcher can locate a quoted span, decide whether it supports the full claim, and record a judgment in **Research note**. Notes and responses are matched to their exact inputs, so editing the text does not carry an earlier judgment onto a different comparison. **Export pair** records the inputs, available responses, and the note together.
 
