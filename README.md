@@ -73,7 +73,7 @@ The first Python console put inputs, execution records, and evidence on one scre
 
 ![Workbench canvas with one fictional comment feeding three branches and additional sources connected by wires](docs/images/fictional-workbench.webp)
 
-*Workbench demonstration from the introduction video. Three branches share a fictional comment. The second adds a reply, and the third adds a reply and event background. The answers shown were generated for the video demonstration.*
+*Three branches share a fictional comment. The second adds a reply, and the third adds a reply and event background.*
 
 The canvas is designed for the point between receiving a model answer and using it in analysis. A researcher can connect the same comment to two branches, add one source to B, and open **Compare**. The view shows the input differences alongside the two readings. The researcher can locate a quoted span, decide whether it supports the full claim, and record a judgment in **Research note**. Notes and responses are matched to their exact inputs, so editing the text does not carry an earlier judgment onto a different comparison. **Export pair** records the inputs, available responses, and the note together.
 
